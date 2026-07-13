@@ -101,6 +101,29 @@
   .opt-btn svg{width:34px; height:34px;}
   .opt-btn .emo{font-size:26px; line-height:1;}
   .opt-btn.selected{border-color:var(--primary); background:#f3ead9; color:var(--primary-dark); transform:scale(1.03);}
+
+  /* Bristol 卡片列表（示意圖+文字說明） */
+  .bristol-list{display:flex; flex-direction:column; gap:8px; margin-top:4px;}
+  .bristol-card{
+    display:flex; align-items:center; gap:12px;
+    border:2px solid #e4e9dd; background:#fbfcf9; border-radius:16px; padding:10px 12px;
+    cursor:pointer; transition:.15s; text-align:left;
+  }
+  .bristol-card.selected{border-color:var(--primary); background:#f3ead9; transform:scale(1.01);}
+  .bristol-card .badge{
+    width:26px; height:26px; border-radius:50%; background:var(--primary); color:#fff;
+    font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .bristol-card .icon-box{width:52px; height:52px; flex-shrink:0; background:#fff; border-radius:12px; padding:4px;}
+  .bristol-card .icon-box svg{width:100%; height:100%;}
+  .bristol-card .desc{flex:1; min-width:0;}
+  .bristol-card .desc .name{font-size:13.5px; font-weight:700; color:var(--text);}
+  .bristol-card .desc .sub{font-size:11.5px; color:var(--text-soft); margin-top:1px; line-height:1.4;}
+  .bristol-card .tag{
+    font-size:10px; font-weight:700; padding:3px 8px; border-radius:999px; color:#fff;
+    flex-shrink:0; white-space:nowrap;
+  }
+
   .submit-btn{
     width:100%; background:var(--primary); color:#fff; border:none; border-radius:16px;
     padding:14px; font-size:16px; font-weight:700; font-family:'Baloo 2'; margin-top:6px; cursor:pointer;
@@ -192,7 +215,7 @@
 
     <div class="card">
       <div class="section-title">💩 便便身材（Bristol 分類）</div>
-      <div class="opt-grid" id="grid-bristol"></div>
+      <div class="bristol-list" id="grid-bristol"></div>
     </div>
 
     <div class="card">
@@ -277,13 +300,20 @@
 <script>
 /* ============ Bristol icons (可愛簡化圖示) ============ */
 const ICON = {
-  b1:`<svg viewBox="0 0 60 60"><circle cx="18" cy="26" r="9" fill="#8B5E3C"/><circle cx="34" cy="20" r="8" fill="#8B5E3C"/><circle cx="46" cy="30" r="7" fill="#8B5E3C"/><circle cx="26" cy="40" r="8" fill="#8B5E3C"/></svg>`,
-  b2:`<svg viewBox="0 0 60 60"><ellipse cx="30" cy="32" rx="22" ry="10" fill="#8B5E3C"/><circle cx="14" cy="30" r="8" fill="#8B5E3C"/><circle cx="30" cy="25" r="9" fill="#8B5E3C"/><circle cx="46" cy="31" r="8" fill="#8B5E3C"/></svg>`,
-  b3:`<svg viewBox="0 0 60 60"><rect x="8" y="24" width="44" height="16" rx="8" fill="#8B5E3C"/><line x1="20" y1="26" x2="18" y2="38" stroke="#6b4830" stroke-width="2"/><line x1="32" y1="25" x2="30" y2="39" stroke="#6b4830" stroke-width="2"/><line x1="44" y1="26" x2="42" y2="38" stroke="#6b4830" stroke-width="2"/></svg>`,
-  b4:`<svg viewBox="0 0 60 60"><path d="M8 42 Q10 18 30 20 Q50 22 52 36" stroke="#8B5E3C" stroke-width="14" fill="none" stroke-linecap="round"/></svg>`,
-  b5:`<svg viewBox="0 0 60 60"><ellipse cx="20" cy="26" rx="12" ry="10" fill="#8B5E3C" stroke="#fff" stroke-width="2"/><ellipse cx="40" cy="30" rx="13" ry="11" fill="#8B5E3C" stroke="#fff" stroke-width="2"/><ellipse cx="28" cy="43" rx="10" ry="8" fill="#8B5E3C" stroke="#fff" stroke-width="2"/></svg>`,
-  b6:`<svg viewBox="0 0 60 60"><path d="M10 30 Q6 20 16 16 Q26 8 36 14 Q50 12 52 26 Q56 38 44 42 Q34 50 22 46 Q8 44 10 30 Z" fill="#8B5E3C"/></svg>`,
-  b7:`<svg viewBox="0 0 60 60"><path d="M6 22 Q14 16 22 22 T38 22 T54 22" stroke="#8B5E3C" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M6 32 Q14 26 22 32 T38 32 T54 32" stroke="#8B5E3C" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M6 42 Q14 36 22 42 T38 42 T54 42" stroke="#8B5E3C" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
+  // 第1型：分開的硬顆粒，像羊大便
+  b1:`<svg viewBox="0 0 60 60"><ellipse cx="16" cy="22" rx="7" ry="6" fill="#8B5E3C"/><ellipse cx="31" cy="15" rx="6" ry="5.5" fill="#8B5E3C"/><ellipse cx="45" cy="23" rx="6.5" ry="5.5" fill="#8B5E3C"/><ellipse cx="21" cy="37" rx="6" ry="5.5" fill="#8B5E3C"/><ellipse cx="38" cy="40" rx="7" ry="6" fill="#8B5E3C"/></svg>`,
+  // 第2型：連在一起、表面凹凸的香腸狀
+  b2:`<svg viewBox="0 0 60 60"><ellipse cx="16" cy="31" rx="11" ry="9.5" fill="#8B5E3C"/><ellipse cx="31" cy="26" rx="11" ry="9.5" fill="#8B5E3C"/><ellipse cx="45" cy="32" rx="9.5" ry="8.5" fill="#8B5E3C"/></svg>`,
+  // 第3型：表面有裂痕的香腸/玉米狀
+  b3:`<svg viewBox="0 0 60 60"><rect x="7" y="22" width="46" height="18" rx="9" fill="#8B5E3C"/><line x1="18" y1="24" x2="16" y2="38" stroke="#6b4830" stroke-width="2"/><line x1="30" y1="23" x2="28" y2="39" stroke="#6b4830" stroke-width="2"/><line x1="42" y1="24" x2="40" y2="38" stroke="#6b4830" stroke-width="2"/></svg>`,
+  // 第4型：表面光滑柔軟、像香蕉的彎曲條狀
+  b4:`<svg viewBox="0 0 60 60"><path d="M8 46 Q5 20 26 17 Q47 14 53 33" stroke="#8B5E3C" stroke-width="15" fill="none" stroke-linecap="round"/></svg>`,
+  // 第5型：邊緣清楚分開的柔軟塊狀
+  b5:`<svg viewBox="0 0 60 60"><ellipse cx="17" cy="23" rx="11.5" ry="9" fill="#8B5E3C" stroke="#fbfcf9" stroke-width="2.5"/><ellipse cx="40" cy="27" rx="12.5" ry="10" fill="#8B5E3C" stroke="#fbfcf9" stroke-width="2.5"/><ellipse cx="27" cy="42" rx="10.5" ry="8" fill="#8B5E3C" stroke="#fbfcf9" stroke-width="2.5"/></svg>`,
+  // 第6型：邊緣模糊、鬆散的糊狀便
+  b6:`<svg viewBox="0 0 60 60"><path d="M8 38 Q5 27 14 23 Q11 13 25 13 Q31 5 41 11 Q53 9 55 21 Q60 29 50 35 Q54 45 40 45 Q34 51 24 45 Q9 49 8 38 Z" fill="#8B5E3C"/></svg>`,
+  // 第7型：完全水狀、無固體形狀，帶飛濺水滴
+  b7:`<svg viewBox="0 0 60 60"><path d="M6 26 Q14 20 22 26 T38 26 T54 26" stroke="#8B5E3C" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M6 36 Q14 30 22 36 T38 36 T54 36" stroke="#8B5E3C" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M6 46 Q14 40 22 46 T38 46 T54 46" stroke="#8B5E3C" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="14" cy="14" rx="3" ry="4" fill="#8B5E3C" opacity=".6"/><ellipse cx="44" cy="12" rx="2.5" ry="3.5" fill="#8B5E3C" opacity=".6"/></svg>`,
 };
 
 const COLOR_MAP = {normal:'#8B5E3C', yellow:'#D9A441', green:'#6FA96D', black:'#333333', blood:'#C1443C'};
@@ -292,13 +322,13 @@ const FIELDS = {
   bristol: {
     label:'便便身材', chartColor:'#8B5E3C',
     options:[
-      {value:1, label:'第1型', full:'第1型・分離硬球', icon:ICON.b1},
-      {value:2, label:'第2型', full:'第2型・結塊香腸', icon:ICON.b2},
-      {value:3, label:'第3型', full:'第3型・裂痕香腸', icon:ICON.b3},
-      {value:4, label:'第4型', full:'第4型・平滑香蕉', icon:ICON.b4},
-      {value:5, label:'第5型', full:'第5型・軟塊分明', icon:ICON.b5},
-      {value:6, label:'第6型', full:'第6型・糊狀鬆散', icon:ICON.b6},
-      {value:7, label:'第7型', full:'第7型・水狀無形', icon:ICON.b7},
+      {value:1, label:'第1型', full:'第1型・顆粒硬便', name:'顆粒硬便', sub:'分開的硬顆粒，像羊大便', tag:'偏乾硬', tagColor:'#D9A441', icon:ICON.b1},
+      {value:2, label:'第2型', full:'第2型・凹凸硬便', name:'凹凸硬便', sub:'香腸狀但表面凹凸，偏硬', tag:'偏乾硬', tagColor:'#D9A441', icon:ICON.b2},
+      {value:3, label:'第3型', full:'第3型・裂痕便', name:'裂痕便', sub:'表面有裂痕，像玉米', tag:'正常', tagColor:'#6FA96D', icon:ICON.b3},
+      {value:4, label:'第4型', full:'第4型・香蕉型便', name:'香蕉型便', sub:'表面光滑柔軟，理想型態 ✨', tag:'最理想', tagColor:'#6FA96D', icon:ICON.b4},
+      {value:5, label:'第5型', full:'第5型・軟塊便', name:'軟塊便', sub:'邊緣清楚的柔軟塊狀', tag:'偏軟', tagColor:'#5B8AA6', icon:ICON.b5},
+      {value:6, label:'第6型', full:'第6型・糊狀便', name:'糊狀便', sub:'邊緣模糊，鬆散糊狀', tag:'偏稀', tagColor:'#5B8AA6', icon:ICON.b6},
+      {value:7, label:'第7型', full:'第7型・水便', name:'水便', sub:'無固體形狀，完全水狀', tag:'嚴重腹瀉', tagColor:'#C1443C', icon:ICON.b7},
     ]
   },
   amount:{
@@ -360,6 +390,7 @@ function switchTab(name){
 /* ============ render option grids (新增頁) ============ */
 function renderGrids(){
   Object.keys(FIELDS).forEach(key=>{
+    if(key==='bristol') return; // bristol 用專屬卡片列表呈現
     const grid = document.getElementById('grid-'+key);
     grid.innerHTML = '';
     FIELDS[key].options.forEach(opt=>{
@@ -374,6 +405,32 @@ function renderGrids(){
       };
       grid.appendChild(btn);
     });
+  });
+  renderBristolList();
+}
+
+/* Bristol：示意圖 + 文字說明的卡片列表，方便辨識選取 */
+function renderBristolList(){
+  const wrap = document.getElementById('grid-bristol');
+  wrap.innerHTML = '';
+  FIELDS.bristol.options.forEach(opt=>{
+    const card = document.createElement('div');
+    card.className = 'opt-btn bristol-card';
+    card.innerHTML = `
+      <div class="badge">${opt.value}</div>
+      <div class="icon-box">${opt.icon}</div>
+      <div class="desc">
+        <div class="name">${opt.name}</div>
+        <div class="sub">${opt.sub}</div>
+      </div>
+      <div class="tag" style="background:${opt.tagColor}">${opt.tag}</div>
+    `;
+    card.onclick = ()=>{
+      draft.bristol = opt.value;
+      wrap.querySelectorAll('.bristol-card').forEach(c=>c.classList.remove('selected'));
+      card.classList.add('selected');
+    };
+    wrap.appendChild(card);
   });
 }
 
