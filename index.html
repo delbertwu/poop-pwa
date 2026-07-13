@@ -79,7 +79,8 @@
   .stat-box{flex:1; background:var(--card); border-radius:16px; box-shadow:var(--shadow); padding:12px; text-align:center;}
   .stat-box .num{font-family:'Baloo 2'; font-size:22px; font-weight:700; color:var(--primary);}
   .stat-box .lbl{font-size:11px; color:var(--text-soft); margin-top:2px;}
-  .chart-wrap{position:relative; height:180px;}
+  .chart-wrap{position:relative; height:200px;}
+  .chart-wrap.tall{height:236px;}
   .empty-state{text-align:center; padding:40px 10px; color:var(--text-soft);}
   .empty-state .big{font-size:48px; margin-bottom:8px;}
 
@@ -301,19 +302,19 @@
 /* ============ Bristol icons (可愛簡化圖示) ============ */
 const ICON = {
   // 第1型：分開的硬顆粒，像羊大便
-  b1:`<svg viewBox="0 0 60 60"><ellipse cx="16" cy="22" rx="7" ry="6" fill="#8B5E3C"/><ellipse cx="31" cy="15" rx="6" ry="5.5" fill="#8B5E3C"/><ellipse cx="45" cy="23" rx="6.5" ry="5.5" fill="#8B5E3C"/><ellipse cx="21" cy="37" rx="6" ry="5.5" fill="#8B5E3C"/><ellipse cx="38" cy="40" rx="7" ry="6" fill="#8B5E3C"/></svg>`,
+  b1:`<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"><ellipse cx="16" cy="22" rx="7" ry="6" fill="#8B5E3C"/><ellipse cx="31" cy="15" rx="6" ry="5.5" fill="#8B5E3C"/><ellipse cx="45" cy="23" rx="6.5" ry="5.5" fill="#8B5E3C"/><ellipse cx="21" cy="37" rx="6" ry="5.5" fill="#8B5E3C"/><ellipse cx="38" cy="40" rx="7" ry="6" fill="#8B5E3C"/></svg>`,
   // 第2型：連在一起、表面凹凸的香腸狀
-  b2:`<svg viewBox="0 0 60 60"><ellipse cx="16" cy="31" rx="11" ry="9.5" fill="#8B5E3C"/><ellipse cx="31" cy="26" rx="11" ry="9.5" fill="#8B5E3C"/><ellipse cx="45" cy="32" rx="9.5" ry="8.5" fill="#8B5E3C"/></svg>`,
+  b2:`<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"><ellipse cx="16" cy="31" rx="11" ry="9.5" fill="#8B5E3C"/><ellipse cx="31" cy="26" rx="11" ry="9.5" fill="#8B5E3C"/><ellipse cx="45" cy="32" rx="9.5" ry="8.5" fill="#8B5E3C"/></svg>`,
   // 第3型：表面有裂痕的香腸/玉米狀
-  b3:`<svg viewBox="0 0 60 60"><rect x="7" y="22" width="46" height="18" rx="9" fill="#8B5E3C"/><line x1="18" y1="24" x2="16" y2="38" stroke="#6b4830" stroke-width="2"/><line x1="30" y1="23" x2="28" y2="39" stroke="#6b4830" stroke-width="2"/><line x1="42" y1="24" x2="40" y2="38" stroke="#6b4830" stroke-width="2"/></svg>`,
+  b3:`<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"><rect x="7" y="22" width="46" height="18" rx="9" fill="#8B5E3C"/><line x1="18" y1="24" x2="16" y2="38" stroke="#6b4830" stroke-width="2"/><line x1="30" y1="23" x2="28" y2="39" stroke="#6b4830" stroke-width="2"/><line x1="42" y1="24" x2="40" y2="38" stroke="#6b4830" stroke-width="2"/></svg>`,
   // 第4型：表面光滑柔軟、像香蕉的彎曲條狀
-  b4:`<svg viewBox="0 0 60 60"><path d="M8 46 Q5 20 26 17 Q47 14 53 33" stroke="#8B5E3C" stroke-width="15" fill="none" stroke-linecap="round"/></svg>`,
+  b4:`<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"><path d="M8 46 Q5 20 26 17 Q47 14 53 33" stroke="#8B5E3C" stroke-width="15" fill="none" stroke-linecap="round"/></svg>`,
   // 第5型：邊緣清楚分開的柔軟塊狀
-  b5:`<svg viewBox="0 0 60 60"><ellipse cx="17" cy="23" rx="11.5" ry="9" fill="#8B5E3C" stroke="#fbfcf9" stroke-width="2.5"/><ellipse cx="40" cy="27" rx="12.5" ry="10" fill="#8B5E3C" stroke="#fbfcf9" stroke-width="2.5"/><ellipse cx="27" cy="42" rx="10.5" ry="8" fill="#8B5E3C" stroke="#fbfcf9" stroke-width="2.5"/></svg>`,
+  b5:`<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"><ellipse cx="17" cy="23" rx="11.5" ry="9" fill="#8B5E3C" stroke="#fbfcf9" stroke-width="2.5"/><ellipse cx="40" cy="27" rx="12.5" ry="10" fill="#8B5E3C" stroke="#fbfcf9" stroke-width="2.5"/><ellipse cx="27" cy="42" rx="10.5" ry="8" fill="#8B5E3C" stroke="#fbfcf9" stroke-width="2.5"/></svg>`,
   // 第6型：邊緣模糊、鬆散的糊狀便
-  b6:`<svg viewBox="0 0 60 60"><path d="M8 38 Q5 27 14 23 Q11 13 25 13 Q31 5 41 11 Q53 9 55 21 Q60 29 50 35 Q54 45 40 45 Q34 51 24 45 Q9 49 8 38 Z" fill="#8B5E3C"/></svg>`,
+  b6:`<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"><path d="M8 38 Q5 27 14 23 Q11 13 25 13 Q31 5 41 11 Q53 9 55 21 Q60 29 50 35 Q54 45 40 45 Q34 51 24 45 Q9 49 8 38 Z" fill="#8B5E3C"/></svg>`,
   // 第7型：完全水狀、無固體形狀，帶飛濺水滴
-  b7:`<svg viewBox="0 0 60 60"><path d="M6 26 Q14 20 22 26 T38 26 T54 26" stroke="#8B5E3C" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M6 36 Q14 30 22 36 T38 36 T54 36" stroke="#8B5E3C" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M6 46 Q14 40 22 46 T38 46 T54 46" stroke="#8B5E3C" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="14" cy="14" rx="3" ry="4" fill="#8B5E3C" opacity=".6"/><ellipse cx="44" cy="12" rx="2.5" ry="3.5" fill="#8B5E3C" opacity=".6"/></svg>`,
+  b7:`<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"><path d="M6 26 Q14 20 22 26 T38 26 T54 26" stroke="#8B5E3C" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M6 36 Q14 30 22 36 T38 36 T54 36" stroke="#8B5E3C" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M6 46 Q14 40 22 46 T38 46 T54 46" stroke="#8B5E3C" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="14" cy="14" rx="3" ry="4" fill="#8B5E3C" opacity=".6"/><ellipse cx="44" cy="12" rx="2.5" ry="3.5" fill="#8B5E3C" opacity=".6"/></svg>`,
 };
 
 const COLOR_MAP = {normal:'#8B5E3C', yellow:'#D9A441', green:'#6FA96D', black:'#333333', blood:'#C1443C'};
@@ -322,48 +323,48 @@ const FIELDS = {
   bristol: {
     label:'便便身材', chartColor:'#8B5E3C',
     options:[
-      {value:1, label:'第1型', full:'第1型・顆粒硬便', name:'顆粒硬便', sub:'分開的硬顆粒，像羊大便', tag:'偏乾硬', tagColor:'#D9A441', icon:ICON.b1},
-      {value:2, label:'第2型', full:'第2型・凹凸硬便', name:'凹凸硬便', sub:'香腸狀但表面凹凸，偏硬', tag:'偏乾硬', tagColor:'#D9A441', icon:ICON.b2},
-      {value:3, label:'第3型', full:'第3型・裂痕便', name:'裂痕便', sub:'表面有裂痕，像玉米', tag:'正常', tagColor:'#6FA96D', icon:ICON.b3},
-      {value:4, label:'第4型', full:'第4型・香蕉型便', name:'香蕉型便', sub:'表面光滑柔軟，理想型態 ✨', tag:'最理想', tagColor:'#6FA96D', icon:ICON.b4},
-      {value:5, label:'第5型', full:'第5型・軟塊便', name:'軟塊便', sub:'邊緣清楚的柔軟塊狀', tag:'偏軟', tagColor:'#5B8AA6', icon:ICON.b5},
-      {value:6, label:'第6型', full:'第6型・糊狀便', name:'糊狀便', sub:'邊緣模糊，鬆散糊狀', tag:'偏稀', tagColor:'#5B8AA6', icon:ICON.b6},
-      {value:7, label:'第7型', full:'第7型・水便', name:'水便', sub:'無固體形狀，完全水狀', tag:'嚴重腹瀉', tagColor:'#C1443C', icon:ICON.b7},
+      {value:1, label:'第1型', full:'第1型・顆粒硬便', name:'顆粒硬便', sub:'分開的硬顆粒，像羊大便', tag:'偏乾硬', tagColor:'#D9A441', icon:ICON.b1, axisLabel:'硬球'},
+      {value:2, label:'第2型', full:'第2型・凹凸硬便', name:'凹凸硬便', sub:'香腸狀但表面凹凸，偏硬', tag:'偏乾硬', tagColor:'#D9A441', icon:ICON.b2, axisLabel:'凹凸'},
+      {value:3, label:'第3型', full:'第3型・裂痕便', name:'裂痕便', sub:'表面有裂痕，像玉米', tag:'正常', tagColor:'#6FA96D', icon:ICON.b3, axisLabel:'裂痕'},
+      {value:4, label:'第4型', full:'第4型・香蕉型便', name:'香蕉型便', sub:'表面光滑柔軟，理想型態 ✨', tag:'最理想', tagColor:'#6FA96D', icon:ICON.b4, axisLabel:'香蕉'},
+      {value:5, label:'第5型', full:'第5型・軟塊便', name:'軟塊便', sub:'邊緣清楚的柔軟塊狀', tag:'偏軟', tagColor:'#5B8AA6', icon:ICON.b5, axisLabel:'軟塊'},
+      {value:6, label:'第6型', full:'第6型・糊狀便', name:'糊狀便', sub:'邊緣模糊，鬆散糊狀', tag:'偏稀', tagColor:'#5B8AA6', icon:ICON.b6, axisLabel:'糊狀'},
+      {value:7, label:'第7型', full:'第7型・水便', name:'水便', sub:'無固體形狀，完全水狀', tag:'嚴重腹瀉', tagColor:'#C1443C', icon:ICON.b7, axisLabel:'水便'},
     ]
   },
   amount:{
     label:'便便體重', chartColor:'#D9A441',
     options:[
-      {value:'small', label:'量少', full:'量少', icon:'💩'},
-      {value:'medium', label:'量中', full:'量中', icon:'💩💩'},
-      {value:'large', label:'量多', full:'量多', icon:'💩💩💩'},
+      {value:'small', label:'量少', full:'量少', icon:'💩', axisIcon:'💩', axisSize:12, axisLabel:'少'},
+      {value:'medium', label:'量中', full:'量中', icon:'💩💩', axisIcon:'💩💩', axisSize:12, axisLabel:'中'},
+      {value:'large', label:'量多', full:'量多', icon:'💩💩💩', axisIcon:'💩💩💩', axisSize:12, axisLabel:'多'},
     ]
   },
   color:{
     label:'便便顏色', chartColor:'#6FA96D',
     options:[
-      {value:'normal', label:'正常', full:'正常', icon:'🟤'},
-      {value:'yellow', label:'偏黃', full:'偏黃', icon:'🟡'},
-      {value:'green', label:'偏綠', full:'偏綠', icon:'🟢'},
-      {value:'black', label:'偏黑', full:'偏黑', icon:'⚫'},
-      {value:'blood', label:'帶血', full:'帶血', icon:'🩸'},
+      {value:'normal', label:'正常', full:'正常', icon:'🟤', axisIcon:'🟤', axisSize:16, axisLabel:'正常'},
+      {value:'yellow', label:'偏黃', full:'偏黃', icon:'🟡', axisIcon:'🟡', axisSize:16, axisLabel:'偏黃'},
+      {value:'green', label:'偏綠', full:'偏綠', icon:'🟢', axisIcon:'🟢', axisSize:16, axisLabel:'偏綠'},
+      {value:'black', label:'偏黑', full:'偏黑', icon:'⚫', axisIcon:'⚫', axisSize:16, axisLabel:'偏黑'},
+      {value:'blood', label:'帶血', full:'帶血', icon:'🩸', axisIcon:'🩸', axisSize:16, axisLabel:'帶血'},
     ]
   },
   smoothness:{
     label:'順暢度', chartColor:'#C1443C',
     options:[
-      {value:'rush', label:'煞不住', full:'煞不住', icon:'💨'},
-      {value:'smooth', label:'順暢', full:'順暢', icon:'✅'},
-      {value:'slight_block', label:'微塞', full:'微塞', icon:'🚧'},
-      {value:'hard', label:'寸步難行', full:'寸步難行', icon:'🛑'},
+      {value:'rush', label:'煞不住', full:'煞不住', icon:'💨', axisIcon:'💨', axisSize:16, axisLabel:'煞不住'},
+      {value:'smooth', label:'順暢', full:'順暢', icon:'✅', axisIcon:'✅', axisSize:16, axisLabel:'順暢'},
+      {value:'slight_block', label:'微塞', full:'微塞', icon:'🚧', axisIcon:'🚧', axisSize:16, axisLabel:'微塞'},
+      {value:'hard', label:'寸步難行', full:'寸步難行', icon:'🛑', axisIcon:'🛑', axisSize:16, axisLabel:'寸步難行'},
     ]
   },
   feeling:{
     label:'體感', chartColor:'#5B8AA6',
     options:[
-      {value:'comfortable', label:'舒爽', full:'舒爽', icon:'😌'},
-      {value:'neutral', label:'無感', full:'無感', icon:'😐'},
-      {value:'painful', label:'疼痛', full:'疼痛', icon:'😖'},
+      {value:'comfortable', label:'舒爽', full:'舒爽', icon:'😌', axisIcon:'😌', axisSize:16, axisLabel:'舒爽'},
+      {value:'neutral', label:'無感', full:'無感', icon:'😐', axisIcon:'😐', axisSize:16, axisLabel:'無感'},
+      {value:'painful', label:'疼痛', full:'疼痛', icon:'😖', axisIcon:'😖', axisSize:16, axisLabel:'疼痛'},
     ]
   }
 };
@@ -371,6 +372,60 @@ const FIELDS = {
 const GIST_FILE = 'poop-data.json';
 let draft = {bristol:null, amount:null, color:null, smoothness:null, feeling:null};
 let charts = {};
+
+/* ============ 縱軸圖示：Bristol 用 SVG 轉圖片預載，其餘欄位直接用 emoji ============ */
+const BRISTOL_IMG = {};
+function svgToDataUri(svg){ return 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svg))); }
+function preloadBristolIcons(){
+  return Promise.all(FIELDS.bristol.options.map(opt=>new Promise(resolve=>{
+    const img = new Image();
+    img.onload = resolve; img.onerror = resolve;
+    img.src = svgToDataUri(opt.icon);
+    BRISTOL_IMG[opt.value] = img;
+  })));
+}
+
+/* Chart.js 外掛：在縱軸每個刻度位置畫上「圖示 + 簡短文字」，取代純文字刻度 */
+const AXIS_WIDTH = 46; // 所有圖表縱軸標記統一寬度，讓卡片對齊
+const yIconsPlugin = {
+  id: 'yIcons',
+  afterDraw(chart){
+    const cfg = chart.options.plugins.yIcons;
+    if(!cfg || !cfg.enabled) return;
+    const {ctx, chartArea, scales} = chart;
+    const yScale = scales.y;
+    const options = FIELDS[cfg.field].options;
+    const centerX = chartArea.left - AXIS_WIDTH/2;
+    ctx.save();
+    ctx.textAlign = 'center';
+    options.forEach((opt, idx)=>{
+      const value = idx + 1;
+      const yPix = yScale.getPixelForValue(value);
+      if(yPix < chartArea.top - 22 || yPix > chartArea.bottom + 22) return;
+      const iconY = yPix - 6;
+      const textY = yPix + 10;
+      // 圖示
+      if(cfg.field === 'bristol'){
+        const img = BRISTOL_IMG[opt.value];
+        const s = 15;
+        if(img && img.complete && img.naturalWidth > 0){
+          ctx.drawImage(img, centerX - s/2, iconY - s/2, s, s);
+        }
+      } else {
+        ctx.textBaseline = 'middle';
+        ctx.font = `${opt.axisSize||16}px "Apple Color Emoji","Segoe UI Emoji",sans-serif`;
+        ctx.fillText(opt.axisIcon || opt.icon, centerX, iconY);
+      }
+      // 簡短文字描述
+      ctx.textBaseline = 'alphabetic';
+      ctx.font = `8.5px 'Nunito', sans-serif`;
+      ctx.fillStyle = '#7c8c73';
+      ctx.fillText(opt.axisLabel || opt.label, centerX, textY);
+    });
+    ctx.restore();
+  }
+};
+Chart.register(yIconsPlugin);
 
 /* ============ storage helpers ============ */
 function loadLocal(){ try{ return JSON.parse(localStorage.getItem('poop_records')||'[]'); }catch(e){ return []; } }
@@ -557,7 +612,7 @@ function renderOverview(){
   }
   const chartFields = ['bristol','amount','color','smoothness','feeling'];
   area.innerHTML = chartFields.map(key=>
-    `<div class="card"><div class="section-title">${FIELDS[key].label}趨勢</div><div class="chart-wrap"><canvas id="chart-${key}"></canvas></div></div>`
+    `<div class="card"><div class="section-title">${FIELDS[key].label}趨勢</div><div class="chart-wrap${key==='bristol'?' tall':''}"><canvas id="chart-${key}"></canvas></div></div>`
   ).join('');
 
   const sorted = records.slice().sort((a,b)=>a.datetime.localeCompare(b.datetime));
@@ -586,10 +641,13 @@ function renderOverview(){
       }]},
       options:{
         responsive:true, maintainAspectRatio:false,
-        plugins:{ legend:{display:false} },
+        layout:{ padding:{ left:4, right:8, top:14, bottom:8 } },
+        plugins:{ legend:{display:false}, yIcons:{ enabled:true, field:key } },
         scales:{
-          y:{ min:1, max:options.length, ticks:{ stepSize:1,
-              callback:v=> options[v-1] ? options[v-1].label : v, font:{size:10} } },
+          y:{ min:1, max:options.length,
+              afterFit:(scale)=>{ scale.width = AXIS_WIDTH; },
+              ticks:{ stepSize:1, display:false },
+              grid:{ color:'#eef1e8' } },
           x:{ ticks:{ font:{size:9}, maxRotation:60, minRotation:60 } }
         }
       }
@@ -702,7 +760,7 @@ document.addEventListener('DOMContentLoaded', async ()=>{
   renderGrids();
   setDefaultDateTime();
 
-  const cloudData = await loadFromGist(true);
+  const [cloudData] = await Promise.all([ loadFromGist(true), preloadBristolIcons() ]);
   if(cloudData) saveLocal(cloudData);
 
   renderOverview();
